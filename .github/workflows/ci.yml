@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32
+          sketch-paths: |
+            - firmware/finger_mouse
+            - examples/serial-test
+          libraries: |
+            - name: BleMouse
+            - name: Adafruit MPU6050
+            - name: Adafruit Unified Sensor
+          cli-compile-flags: |
+            - --warnings
+            - all
