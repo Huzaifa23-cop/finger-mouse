@@ -1,0 +1,7 @@
+.pio/
+.pioenvs/
+.vscode/
+build/
+*.bin
+*.elf
+.DS_Store
